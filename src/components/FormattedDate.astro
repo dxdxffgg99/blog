@@ -1,0 +1,18 @@
+---
+interface Props {
+	date: Date;
+	/** 시:분 까지 표시 */
+	showTime?: boolean;
+}
+
+const { date, showTime = false } = Astro.props;
+const text = date.toLocaleString('ko-KR', {
+	timeZone: 'Asia/Seoul',
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+	...(showTime && { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+});
+---
+
+<time datetime={date.toISOString()}>{text}</time>

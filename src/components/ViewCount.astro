@@ -1,0 +1,38 @@
+---
+// GoatCounter 에서 조회수를 받아 와 표시한다.
+//   <ViewCount />            → 현재 페이지 조회수
+//   <ViewCount total />      → 사이트 전체 방문 수
+// GoatCounter 설정(Settings)에서 "Allow adding visitor counts on your website" 를 켜야 한다.
+import { GOATCOUNTER_CODE } from '../consts';
+
+interface Props {
+	total?: boolean;
+	/** 숫자 앞에 붙는 글자 */
+	label?: string;
+}
+
+const { total = false, label = total ? '방문' : '조회' } = Astro.props;
+const enabled = import.meta.env.PROD && GOATCOUNTER_CODE;
+---
+
+{
+	enabled && (
+		<span class="view-count" data-goatcounter-code={GOATCOUNTER_CODE} data-total={total ? '' : undefined} hidden>
+			{label} <span class="view-count-number" />
+		</span>
+	)
+}
+
+<script>
+	for (const el of document.querySelectorAll<HTMLElement>('.view-count')) {
+		const code = el.dataset.goatcounterCode;
+		const path = el.dataset.total !== undefined ? 'TOTAL' : encodeURIComponent(location.pathname);
+		fetch(`https://${code}.goatcounter.com/counter/${path}.json`)
+			.then((res) => (res.ok ? res.json() : res.status === 404 ? { count: '0' } : Promise.reject()))
+			.then(({ count }: { count: string }) => {
+				el.querySelector('.view-count-number')!.textContent = count;
+				el.hidden = false;
+			})
+			.catch(() => {});
+	}
+</script>

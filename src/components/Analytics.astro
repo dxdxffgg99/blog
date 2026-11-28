@@ -1,0 +1,15 @@
+---
+// GoatCounter 방문 기록 스크립트. 배포된 사이트(pnpm build 결과)에서만 동작한다.
+import { GOATCOUNTER_CODE } from '../consts';
+---
+
+{
+	import.meta.env.PROD && GOATCOUNTER_CODE && (
+		<script
+			is:inline
+			async
+			data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+			src="https://gc.zgo.at/count.js"
+		/>
+	)
+}

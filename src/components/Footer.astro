@@ -1,0 +1,40 @@
+---
+import { AUTHOR, SINCE } from '../consts';
+import ViewCount from './ViewCount.astro';
+
+const year = new Date().getFullYear();
+const years = year > SINCE ? `${SINCE}–${year}` : `${year}`;
+---
+
+<footer>
+	<div class="container">
+		<p>&copy; {years} {AUTHOR}</p>
+		<p class="links">
+			<a href="/rss.xml">RSS</a>
+			<ViewCount total label="· 누적 방문" />
+		</p>
+	</div>
+</footer>
+
+<style>
+	footer {
+		margin-top: 4rem;
+		padding-block: 2rem 3rem;
+		border-top: 1px solid var(--border);
+		background: var(--bg-sunken);
+		color: var(--text-faint);
+		font-size: 0.875rem;
+	}
+	.links {
+		display: flex;
+		gap: 0.5rem;
+		margin-top: 0.25rem;
+	}
+	a {
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--text-bright);
+	}
+</style>

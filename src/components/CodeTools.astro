@@ -1,0 +1,227 @@
+---
+// 글 본문의 코드 블록에 언어 표시 · 복사 버튼 · 실행 버튼을 붙인다.
+// 실행: ```js run / ```python run / ```c run / ```java run
+---
+
+<script>
+	import { LANG_ALIASES, type Lang, RUNNERS } from '../scripts/runners';
+
+	const LABELS: Record<Lang, string> = { js: 'JavaScript', python: 'Python', c: 'C', java: 'Java' };
+
+	const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text?: string) => {
+		const node = document.createElement(tag);
+		node.className = className;
+		if (text) node.textContent = text;
+		return node;
+	};
+	const button = (className: string, text: string, label?: string) => {
+		const b = el('button', className, text);
+		b.type = 'button';
+		if (label) b.setAttribute('aria-label', label);
+		return b;
+	};
+
+	// ---------- 복사 ----------
+	async function copy(text: string, btn: HTMLButtonElement) {
+		try {
+			await navigator.clipboard.writeText(text);
+			btn.textContent = '복사됨!';
+		} catch {
+			btn.textContent = '복사 실패';
+		}
+		btn.classList.add('done');
+		setTimeout(() => {
+			btn.textContent = '복사';
+			btn.classList.remove('done');
+		}, 1500);
+	}
+
+	// ---------- 실행 ----------
+	async function run(lang: Lang, code: string, out: HTMLElement, btn: HTMLButtonElement) {
+		const lines = out.querySelector<HTMLElement>('.code-output-lines')!;
+		const status = out.querySelector<HTMLElement>('.code-output-status')!;
+		lines.replaceChildren();
+		out.hidden = false;
+
+		let streamNode: HTMLElement | null = null;
+		const io = {
+			print(type: string, text: string) {
+				streamNode = null;
+				lines.append(el('div', `out-${type}`, text));
+				lines.scrollTop = lines.scrollHeight;
+			},
+			stream(text: string) {
+				if (!text) return;
+				streamNode ??= lines.appendChild(el('div', 'out-log'));
+				streamNode.textContent += text;
+				lines.scrollTop = lines.scrollHeight;
+			},
+			status(text: string) {
+				status.textContent = text;
+			},
+		};
+
+		const controller = new AbortController();
+		btn.textContent = '■ 중지';
+		btn.onclick = () => controller.abort();
+
+		let message: string;
+		let type = 'meta';
+		try {
+			message = await RUNNERS[lang](code, io, controller.signal);
+		} catch (err) {
+			const e = err as Error;
+			message = e.name === 'AbortError' ? '사용자가 중지했습니다' : e.message;
+			type = e.name === 'AbortError' || e.name === 'RunTimeout' ? 'warn' : 'error';
+		}
+		status.textContent = '';
+		if (type === 'meta' && !lines.hasChildNodes()) io.print('info', '(출력 없음)');
+		io.print(type, message);
+		btn.textContent = '▶ 실행';
+		btn.onclick = () => run(lang, code, out, btn);
+	}
+
+	// ---------- 코드 블록 꾸미기 ----------
+	for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre.astro-code')) {
+		const code = pre.querySelector('code')?.textContent ?? '';
+		const lang = (pre.dataset.language ?? '').toLowerCase();
+		const runLang = pre.hasAttribute('data-runnable') ? LANG_ALIASES[lang] : undefined;
+
+		const block = el('div', 'code-block');
+		const toolbar = el('div', 'code-toolbar');
+		const label = el('span', 'code-lang', lang && !['plaintext', 'text', 'txt'].includes(lang) ? lang : '');
+		const actions = el('div', 'code-actions');
+
+		const copyButton = button('code-copy', '복사', '코드 복사');
+		copyButton.onclick = () => copy(code, copyButton);
+		actions.append(copyButton);
+
+		pre.replaceWith(block);
+		block.append(toolbar, pre);
+		toolbar.append(label, actions);
+
+		if (runLang) {
+			const runButton = button('code-run', '▶ 실행', `${LABELS[runLang]} 코드 실행`);
+
+			const out = el('div', 'code-output');
+			out.hidden = true;
+			out.setAttribute('aria-live', 'polite');
+			const clear = button('code-output-clear', '닫기');
+			clear.onclick = () => (out.hidden = true);
+			const head = el('div', 'code-output-head');
+			head.append(el('span', 'code-output-title', '출력'), el('span', 'code-output-status'), clear);
+			out.append(head, el('div', 'code-output-lines'));
+
+			runButton.onclick = () => run(runLang, code, out, runButton);
+			actions.append(runButton);
+			block.append(out);
+		}
+	}
+</script>
+
+<style is:global>
+	.code-block {
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--bg-sunken);
+	}
+	.code-block > pre {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+	}
+	.code-toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 2.1rem;
+		padding: 0.2rem 0.4rem 0.2rem 0.9rem;
+		border-bottom: 1px solid var(--border);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+	.code-lang {
+		color: var(--text-faint);
+		text-transform: lowercase;
+	}
+	.code-actions {
+		display: flex;
+		gap: 0.3rem;
+	}
+	.code-toolbar button,
+	.code-output-clear {
+		padding: 0.15rem 0.6rem;
+		border: 1px solid transparent;
+		border-radius: 4px;
+		background: none;
+		color: var(--text-muted);
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		line-height: 1.6;
+		cursor: pointer;
+	}
+	.code-toolbar button:hover,
+	.code-output-clear:hover {
+		border-color: var(--border-strong);
+		background: var(--bg-raised);
+		color: var(--text-bright);
+	}
+	.code-copy.done {
+		color: var(--teal);
+	}
+	.code-run {
+		color: var(--blue) !important;
+	}
+	.code-run:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+
+	.code-output {
+		border-top: 1px solid var(--border);
+		background: var(--bg);
+		font-size: 0.82em;
+	}
+	.code-output-head {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.25rem 0.4rem 0.25rem 0.9rem;
+		border-bottom: 1px dashed var(--border);
+		font-size: 0.75rem;
+	}
+	.code-output-title {
+		color: var(--text-faint);
+	}
+	.code-output-status {
+		flex: 1;
+		color: var(--yellow);
+	}
+	.code-output-lines {
+		max-height: 20rem;
+		overflow: auto;
+		padding: 0.6rem 0.9rem 0.8rem;
+		font-family: var(--font-mono);
+		line-height: 1.6;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+	.out-log {
+		color: var(--text);
+	}
+	.out-info {
+		color: var(--text-faint);
+	}
+	.out-warn {
+		color: var(--yellow);
+	}
+	.out-error {
+		color: var(--red);
+	}
+	.out-meta {
+		margin-top: 0.3rem;
+		color: var(--text-faint);
+		font-size: 0.9em;
+	}
+</style>

@@ -1,0 +1,103 @@
+/*
+  giscus 댓글 테마 — Tokyo Night Dark 색
+  배포된 사이트 주소(https://내도메인/giscus-tokyo-night.css)로 giscus 가 불러간다.
+  변수 이름은 giscus 기본 테마(MIT, https://github.com/giscus/giscus)와 같다.
+ */
+main {
+	--primary-default: 122, 162, 247; /* #7aa2f7 */
+	--bg-default: 20, 20, 27; /* #14141b */
+
+	--color-prettylights-syntax-comment: #444b6a;
+	--color-prettylights-syntax-constant: #ff9e64;
+	--color-prettylights-syntax-entity: #7aa2f7;
+	--color-prettylights-syntax-storage-modifier-import: #c0caf5;
+	--color-prettylights-syntax-entity-tag: #f7768e;
+	--color-prettylights-syntax-keyword: #bb9af7;
+	--color-prettylights-syntax-string: #85d0b7;
+	--color-prettylights-syntax-variable: #c0caf5;
+	--color-prettylights-syntax-brackethighlighter-unmatched: #f7768e;
+	--color-prettylights-syntax-invalid-illegal-text: #c0caf5;
+	--color-prettylights-syntax-invalid-illegal-bg: #914c54;
+	--color-prettylights-syntax-carriage-return-text: #c0caf5;
+	--color-prettylights-syntax-carriage-return-bg: #914c54;
+	--color-prettylights-syntax-string-regexp: #b4f9f8;
+	--color-prettylights-syntax-markup-list: #e0af68;
+	--color-prettylights-syntax-markup-heading: #7aa2f7;
+	--color-prettylights-syntax-markup-italic: #c0caf5;
+	--color-prettylights-syntax-markup-bold: #c0caf5;
+	--color-prettylights-syntax-markup-deleted-text: #f7768e;
+	--color-prettylights-syntax-markup-deleted-bg: #2d1a20;
+	--color-prettylights-syntax-markup-inserted-text: #73daca;
+	--color-prettylights-syntax-markup-inserted-bg: #12282a;
+	--color-prettylights-syntax-markup-changed-text: #e0af68;
+	--color-prettylights-syntax-markup-changed-bg: #2a2418;
+	--color-prettylights-syntax-markup-ignored-text: #c0caf5;
+	--color-prettylights-syntax-markup-ignored-bg: #3d59a1;
+	--color-prettylights-syntax-meta-diff-range: #bb9af7;
+	--color-prettylights-syntax-brackethighlighter-angle: #787c99;
+	--color-prettylights-syntax-sublimelinter-gutter-mark: #363b54;
+	--color-prettylights-syntax-constant-other-reference-link: #73daca;
+
+	--color-btn-text: #a9b1d6;
+	--color-btn-bg: #14141b;
+	--color-btn-border: #2b2b3b;
+	--color-btn-shadow: none;
+	--color-btn-inset-shadow: none;
+	--color-btn-hover-bg: #1c1d29;
+	--color-btn-hover-border: #363b54;
+	--color-btn-active-bg: rgba(var(--primary-default), 0.2);
+	--color-btn-active-border: rgba(var(--primary-default), 0.8);
+	--color-btn-selected-bg: rgba(var(--primary-default), 0.15);
+	--color-btn-primary-text: #0a0a0d;
+	--color-btn-primary-bg: #7aa2f7;
+	--color-btn-primary-border: #7aa2f7;
+	--color-btn-primary-shadow: none;
+	--color-btn-primary-inset-shadow: none;
+	--color-btn-primary-hover-bg: #7dcfff;
+	--color-btn-primary-hover-border: #7dcfff;
+	--color-btn-primary-selected-bg: #7aa2f7;
+	--color-btn-primary-selected-shadow: none;
+	--color-btn-primary-disabled-text: rgb(10 10 13 / 70%);
+	--color-btn-primary-disabled-bg: rgba(var(--primary-default), 0.5);
+	--color-btn-primary-disabled-border: rgba(var(--primary-default), 0.5);
+	--color-action-list-item-default-hover-bg: #13131a;
+	--color-segmented-control-bg: #14141b;
+	--color-segmented-control-button-bg: #0a0a0d;
+	--color-segmented-control-button-selected-border: #2b2b3b;
+
+	--color-fg-default: #a9b1d6;
+	--color-fg-muted: #787c99;
+	--color-fg-subtle: #515670;
+	--color-canvas-default: #0a0a0d;
+	--color-canvas-overlay: #08080b;
+	--color-canvas-inset: #08080b;
+	--color-canvas-subtle: #14141b;
+	--color-border-default: #2b2b3b;
+	--color-border-muted: #1e202e;
+	--color-neutral-muted: rgb(81 92 126 / 25%);
+	--color-accent-fg: #7aa2f7;
+	--color-accent-emphasis: #7aa2f7;
+	--color-accent-muted: rgba(var(--primary-default), 0.4);
+	--color-accent-subtle: rgba(var(--primary-default), 0.1);
+	--color-success-fg: #73daca;
+	--color-attention-fg: #e0af68;
+	--color-attention-muted: rgb(224 175 104 / 40%);
+	--color-attention-subtle: rgb(224 175 104 / 15%);
+	--color-danger-fg: #f7768e;
+	--color-danger-muted: rgb(247 118 142 / 40%);
+	--color-danger-subtle: rgb(247 118 142 / 10%);
+	--color-primer-shadow-inset: none;
+	--color-scale-gray-7: #1c1d29;
+	--color-scale-blue-8: rgba(var(--primary-default), 0.15);
+
+	--color-social-reaction-bg-hover: var(--color-scale-gray-7);
+	--color-social-reaction-bg-reacted-hover: var(--color-scale-blue-8);
+}
+
+main .pagination-loader-container {
+	background-image: url('https://github.com/images/modules/pulls/progressive-disclosure-line-dark.svg');
+}
+
+main .gsc-loading-image {
+	background-image: url('https://github.githubassets.com/images/mona-loading-dark.gif');
+}

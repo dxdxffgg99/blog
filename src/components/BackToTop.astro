@@ -1,0 +1,64 @@
+---
+// 일정 이상 스크롤하면 오른쪽 아래에 나타나는 "맨 위로" 버튼
+---
+
+<button class="back-to-top" type="button" aria-label="맨 위로" title="맨 위로">
+	<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 19V5M5 12l7-7 7 7"></path>
+	</svg>
+</button>
+
+<style>
+	.back-to-top {
+		position: fixed;
+		right: 1.5rem;
+		bottom: 1.5rem;
+		z-index: 50;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--border-strong);
+		border-radius: 999px;
+		background: var(--bg-raised);
+		color: var(--text-muted);
+		box-shadow: 0 4px 16px rgb(0 0 0 / 50%);
+		cursor: pointer;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(0.5rem);
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease,
+			visibility 0.2s,
+			color 0.15s ease,
+			border-color 0.15s ease;
+	}
+	.back-to-top.visible {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+	.back-to-top:hover {
+		border-color: var(--rule);
+		color: var(--text-bright);
+	}
+	@media (max-width: 720px) {
+		.back-to-top {
+			right: 1rem;
+			bottom: 1rem;
+		}
+	}
+</style>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('.back-to-top');
+	const toggle = () => button?.classList.toggle('visible', window.scrollY > 600);
+
+	addEventListener('scroll', toggle, { passive: true });
+	toggle();
+	button?.addEventListener('click', () => {
+		const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+	});
+</script>

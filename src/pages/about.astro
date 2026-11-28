@@ -1,0 +1,97 @@
+---
+// 소개 페이지: GitHub 프로필 README 를 빌드할 때 가져와서 보여 준다.
+// README 를 고치면 다음 배포(매일 자동 빌드 포함) 때 반영됨.
+import { AUTHOR, GITHUB_USERNAME } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import { getProfileReadme } from '../lib/github-readme';
+
+const readme = await getProfileReadme(GITHUB_USERNAME);
+const profileUrl = `https://github.com/${GITHUB_USERNAME}`;
+---
+
+<Layout title="소개">
+	{
+		readme ? (
+			<article class="prose readme">
+				<h1 class="sr-only">소개</h1>
+				<Fragment set:html={readme} />
+				<p class="source">
+					<a href={`${profileUrl}/${GITHUB_USERNAME}`}>GitHub 프로필 README</a>에서 가져온 내용입니다.
+				</p>
+			</article>
+		) : (
+			<article class="prose">
+				<h1>소개</h1>
+				<p>안녕하세요, {AUTHOR}입니다.</p>
+				<p>
+					<a href={profileUrl}>GitHub 프로필</a>
+				</p>
+			</article>
+		)
+	}
+</Layout>
+
+<style>
+	h1 {
+		margin-top: 1rem;
+		font-size: 1.6rem;
+	}
+
+	/* ---- GitHub 이 렌더링한 README ---- */
+	.readme :global(.markdown-heading) {
+		margin-top: 2em;
+	}
+	.readme :global(.markdown-heading:first-child) {
+		margin-top: 1rem;
+	}
+	.readme :global(.markdown-heading h1) {
+		font-size: 1.8rem;
+	}
+	.readme :global(.markdown-heading h2) {
+		font-size: 1.4rem;
+	}
+	.readme :global(.markdown-heading h3) {
+		font-size: 1.15rem;
+	}
+	/* 제목 옆 링크 아이콘 */
+	.readme :global(a.anchor) {
+		display: none;
+	}
+	/* 배지 등 이미지는 글자처럼 한 줄에 */
+	.readme :global(img) {
+		display: inline-block;
+		margin: 0;
+		vertical-align: middle;
+	}
+	.readme :global(p > a:has(> img)) {
+		text-decoration: none;
+	}
+	.readme :global(table) {
+		display: table;
+		width: auto;
+	}
+	.readme :global(td) {
+		border: 0;
+		vertical-align: top;
+	}
+	.readme :global(tbody tr:hover) {
+		background: none;
+	}
+	.readme :global(td img) {
+		display: block;
+		margin-inline: auto;
+	}
+	.readme :global(td a) {
+		text-decoration: none;
+	}
+	.readme :global(sub) {
+		color: var(--text-muted);
+	}
+	.source {
+		margin-top: 3rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+		color: var(--text-faint);
+		font-size: 0.85rem;
+	}
+</style>

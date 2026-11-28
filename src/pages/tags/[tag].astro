@@ -1,0 +1,45 @@
+---
+import PostList from '../../components/PostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { countTags, getPosts, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return countTags(posts).map(([tag]) => ({
+		params: { tag },
+		props: { posts: posts.filter((post) => post.data.tags.includes(tag)) },
+	}));
+}
+
+interface Props {
+	posts: Post[];
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<Layout title={`#${tag}`} description={`'${tag}' 태그가 달린 글 목록`}>
+	<h1><span class="hash">#</span>{tag}</h1>
+	<p class="muted count">글 {posts.length}개</p>
+	<PostList posts={posts} />
+	<p class="back"><a href="/tags/">← 모든 태그</a></p>
+</Layout>
+
+<style>
+	h1 {
+		margin-top: 1rem;
+		font-size: 1.6rem;
+	}
+	.hash {
+		color: var(--teal);
+	}
+	.count {
+		margin-bottom: 2rem;
+		font-size: 0.875rem;
+	}
+	.back {
+		margin-top: 3rem;
+		font-size: 0.9rem;
+	}
+</style>

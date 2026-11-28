@@ -1,0 +1,59 @@
+---
+import Search from 'astro-pagefind/components/Search.astro';
+import PostList from '../../components/PostList.astro';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const published = posts.filter((post) => !post.data.draft).length;
+---
+
+<Layout title="글">
+	<h1 class="sr-only">글 목록</h1>
+
+	<div class="search">
+		<Search className="searchbox" searchboxOptions={{ placeholder: '글 검색…' }} />
+	</div>
+
+	<PostList posts={posts} />
+	<p class="count">전체 글 {published}개</p>
+</Layout>
+
+<style>
+	.search {
+		margin-bottom: 2.5rem;
+	}
+	.search :global(.searchbox) {
+		--pf-searchbox-max-width: 100%;
+	}
+	.count {
+		margin-top: 2.5rem;
+		color: var(--text-faint);
+		font-size: 0.85rem;
+	}
+
+	/* Pagefind 검색창을 Tokyo Night Dark 색으로 */
+	:global(html:root) {
+		--pf-text: var(--text-bright);
+		--pf-text-secondary: var(--text);
+		--pf-text-muted: var(--text-muted);
+		--pf-background: var(--bg-raised);
+		--pf-border: var(--border-strong);
+		--pf-border-focus: var(--rule);
+		--pf-hover: var(--bg-hover);
+		--pf-mark: var(--yellow);
+		--pf-skeleton: var(--bg-hover);
+		--pf-skeleton-shine: var(--border-strong);
+		--pf-outline-focus: var(--blue);
+		--pf-scroll-shadow: rgb(0 0 0 / 40%);
+		--pf-shadow-sm: 0 2px 8px rgb(0 0 0 / 40%);
+		--pf-shadow-md: 0 4px 12px rgb(0 0 0 / 50%);
+		--pf-shadow-lg: 0 16px 48px rgb(0 0 0 / 60%);
+		--pf-font: var(--font-sans);
+		--pf-border-radius: var(--radius);
+		--pf-input-height: 40px;
+		--pf-result-title-font-size: 15px;
+		--pf-result-excerpt-font-size: 13px;
+		--pf-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23787c99' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+	}
+</style>

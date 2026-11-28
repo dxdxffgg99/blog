@@ -1,0 +1,51 @@
+---
+interface Props {
+	tags: string[] | [tag: string, count: number][];
+}
+
+const items = Astro.props.tags.map((t) => (Array.isArray(t) ? t : ([t, undefined] as const)));
+---
+
+<ul class="tags">
+	{
+		items.map(([tag, count]) => (
+			<li>
+				<a href={`/tags/${encodeURIComponent(tag)}/`}>
+					#{tag}
+					{count !== undefined && <span class="count">{count}</span>}
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.15rem 0.65rem;
+		border: 1px solid var(--border-strong);
+		border-radius: 999px;
+		background: var(--bg-raised);
+		color: var(--teal);
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+	a:hover {
+		border-color: var(--rule);
+		color: var(--cyan);
+	}
+	.count {
+		color: var(--text-faint);
+		font-size: 0.75rem;
+	}
+</style>

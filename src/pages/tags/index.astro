@@ -1,0 +1,19 @@
+---
+import TagLinks from '../../components/TagLinks.astro';
+import Layout from '../../layouts/Layout.astro';
+import { countTags, getPosts } from '../../lib/posts';
+
+const tags = countTags(await getPosts());
+---
+
+<Layout title="태그">
+	<h1>태그</h1>
+	{tags.length > 0 ? <TagLinks tags={tags} /> : <p class="muted">아직 태그가 없습니다.</p>}
+</Layout>
+
+<style>
+	h1 {
+		margin-block: 1rem 1.5rem;
+		font-size: 1.6rem;
+	}
+</style>

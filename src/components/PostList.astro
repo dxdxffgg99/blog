@@ -1,0 +1,76 @@
+---
+import type { Post } from '../lib/posts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+	posts.length === 0 ? (
+		<p class="muted">아직 글이 없습니다.</p>
+	) : (
+		<ul class="post-list">
+			{posts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}/`}>
+						<FormattedDate date={post.data.pubDate} />
+						<span class="title">
+							{post.data.title}
+							{post.data.draft && <span class="draft">초안</span>}
+						</span>
+						{post.data.description && <span class="description">{post.data.description}</span>}
+					</a>
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	.post-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		display: flex;
+		flex-direction: column;
+		text-decoration: none;
+	}
+	time {
+		color: var(--text-faint);
+		font-size: 0.8rem;
+	}
+	.title {
+		color: var(--text-bright);
+		font-size: 1.3rem;
+		font-weight: 600;
+		line-height: 1.4;
+		transition: color 0.15s ease;
+	}
+	.description {
+		margin-top: 0.15rem;
+		color: var(--text-muted);
+		font-size: 0.925rem;
+	}
+	a:hover .title {
+		color: var(--link-hover);
+	}
+	.draft {
+		margin-left: 0.5rem;
+		padding: 0.1rem 0.45rem;
+		border: 1px solid var(--yellow);
+		border-radius: 999px;
+		color: var(--yellow);
+		font-size: 0.7rem;
+		font-weight: 500;
+		vertical-align: middle;
+	}
+</style>

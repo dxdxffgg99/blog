@@ -1,0 +1,90 @@
+---
+import PostList from '../components/PostList.astro';
+import { AUTHOR, AUTHOR_BIO, SOCIAL_LINKS } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import { getPosts } from '../lib/posts';
+
+const recentPosts = (await getPosts()).slice(0, 5);
+---
+
+<Layout>
+	<section class="intro">
+		<div class="name-row">
+			<h1>{AUTHOR}</h1>
+			<div class="buttons">
+				{
+					SOCIAL_LINKS.map((link) => (
+						<a class="button" href={link.href} {...(/^https?:/.test(link.href) && { target: '_blank', rel: 'noopener' })}>
+							{link.label}
+						</a>
+					))
+				}
+			</div>
+		</div>
+		<p class="bio">{AUTHOR_BIO}</p>
+	</section>
+
+	<section aria-labelledby="recent-heading">
+		<div class="section-heading">
+			<h2 id="recent-heading">최근 글</h2>
+			<a href="/blog/">모든 글 보기 →</a>
+		</div>
+		<PostList posts={recentPosts} />
+	</section>
+</Layout>
+
+<style>
+	.intro {
+		padding-block: 1.5rem 2rem;
+		margin-bottom: 2rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.name-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+	h1 {
+		font-size: 1.6rem;
+	}
+	.bio {
+		margin-top: 0.4rem;
+		color: var(--text-muted);
+	}
+	.buttons {
+		display: flex;
+		gap: 0.5rem;
+	}
+	.button {
+		padding: 0.2rem 0.8rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+		color: var(--text);
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+	.button:hover {
+		border-color: var(--rule);
+		color: var(--text-bright);
+	}
+	.section-heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-bottom: 1.25rem;
+	}
+	.section-heading h2 {
+		font-size: 1.15rem;
+	}
+	.section-heading a {
+		color: var(--text-muted);
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+	.section-heading a:hover {
+		color: var(--text-bright);
+	}
+</style>

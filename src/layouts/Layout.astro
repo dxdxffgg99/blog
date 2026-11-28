@@ -1,0 +1,39 @@
+---
+import Analytics from '../components/Analytics.astro';
+import BackToTop from '../components/BackToTop.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+interface Props {
+	/** 페이지 제목. 생략하면 사이트 제목만 표시 */
+	title?: string;
+	description?: string;
+	/** OG 이미지 경로 (/og/...png) */
+	ogImage?: string;
+	/** 검색엔진 색인에서 제외 */
+	noindex?: boolean;
+}
+
+const { title, description = SITE_DESCRIPTION, ogImage, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={fullTitle} description={description} ogImage={ogImage} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<Analytics />
+		<slot name="head" />
+	</head>
+	<body>
+		<Header />
+		<main class="container">
+			<slot />
+		</main>
+		<Footer />
+		<BackToTop />
+	</body>
+</html>

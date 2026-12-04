@@ -15,42 +15,35 @@ const key = (await getPgpKey())!;
 
 <Layout title="PGP 공개키" description={`${AUTHOR}의 PGP 공개키 (${key.fingerprint})`}>
 	<article class="prose">
-		<h1>PGP 공개키</h1>
-		<p>
-			암호화된 메일을 보내거나, 제 서명이 진짜인지 확인할 때 쓰는 공개키입니다. 키를 받은 뒤 아래 지문(fingerprint)이
-			같은지 꼭 확인하세요.
-		</p>
+		<h1>PGP</h1>
 
 		<dl>
-			<dt>지문</dt>
+			<dt>fingerprint</dt>
 			<dd><code class="fingerprint">{key.fingerprint}</code></dd>
-			<dt>키 ID</dt>
+			<dt>Key ID</dt>
 			<dd><code>{key.keyId}</code></dd>
 			{
 				key.userIds.length > 0 && (
 					<>
-						<dt>사용자 ID</dt>
+						<dt>User ID</dt>
 						{key.userIds.map((uid) => (
 							<dd>{uid}</dd>
 						))}
 					</>
 				)
 			}
-			<dt>생성일</dt>
+			<dt>Created</dt>
 			<dd><FormattedDate date={key.created} /></dd>
-			<dt>만료일</dt>
-			<dd>{key.expires ? <FormattedDate date={key.expires} /> : '없음'}</dd>
+			<dt>Expired</dt>
+			<dd>{key.expires ? <FormattedDate date={key.expires} /> : 'None'}</dd>
 		</dl>
 
 		<p class="actions">
-			<a class="button" href="/pgp.asc" download>pgp.asc 내려받기</a>
+			<a class="button" href="/pgp.asc" download>Download pgp.asc</a>
 		</p>
 
-		<p>터미널에서 바로 가져오기:</p>
-		<pre class="astro-code" data-language="sh"><code>curl -sL {Astro.site ? new URL('/pgp.asc', Astro.site).href : '/pgp.asc'} | gpg --import</code></pre>
-
 		<details>
-			<summary>공개키 원문 보기</summary>
+			<summary>public key</summary>
 			<pre class="astro-code" data-language="text"><code>{key.armored}</code></pre>
 		</details>
 	</article>

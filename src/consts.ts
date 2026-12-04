@@ -37,8 +37,8 @@ export const SOCIAL_LINKS = [
 export const GISCUS = {
 	repo: 'dxdxffgg99/blog',
 	repoId: 'R_kgDOV--Dnw',
-	category: 'Comments',
-	categoryId: '',
+	category: 'blog comment',
+	categoryId: 'DIC_kwDOV--Dn84DMpo_',
 };
 
 /**

@@ -17,7 +17,7 @@ import { transformerRunnable } from './src/lib/shiki-transformers.mjs';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://blog.dxdxffg.dev',
 	integrations: [mdx(), sitemap(), pagefind()],
 	markdown: {
 		shikiConfig: {

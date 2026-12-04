@@ -1,31 +1,32 @@
 /*
-  Colors: "Tokyo Night Dark" by drewxs (MIT)
-  https://github.com/drewxs/tokyo-night-dark
+  Colors: GitHub Dark (Primer "dark" 테마 토큰, @primer/primitives)
+  https://primer.style/foundations/primitives/color
  */
 :root {
 	color-scheme: dark;
 
-	--bg: #0a0a0d; /* editor.background */
-	--bg-sunken: #08080b; /* sideBar / panel */
-	--bg-raised: #14141b; /* input.background */
-	--bg-hover: #13131a; /* list.hoverBackground */
-	--border: #1e202e;
-	--border-strong: #2b2b3b;
-	--rule: #363b54;
-	--selection: #515c7e40;
+	--bg: #0d1117; /* bgColor-default */
+	--bg-sunken: #151b23; /* bgColor-muted (코드 블록, 푸터) */
+	--bg-raised: #212830; /* control-bgColor-rest (버튼, 태그) */
+	--bg-hover: #262c36; /* control-bgColor-hover */
+	--border: #3d444db3; /* borderColor-muted */
+	--border-strong: #3d444d; /* borderColor-default */
+	--rule: #656c76; /* borderColor-emphasis */
+	--selection: #1f6febb3; /* selection-bgColor */
 
-	--text: #a9b1d6;
-	--text-bright: #c0caf5;
-	--text-muted: #787c99;
-	--text-faint: #515670;
+	--text: #f0f6fc; /* fgColor-default */
+	--text-bright: #f0f6fc;
+	--text-muted: #9198a1; /* fgColor-muted */
+	--text-faint: #656c76; /* fgColor-disabled */
 
-	--blue: #7aa2f7;
-	--cyan: #7dcfff;
-	--sky: #89ddff;
-	--teal: #73daca;
-	--purple: #bb9af7;
-	--yellow: #e0af68;
-	--red: #f7768e;
+	--blue: #4493f8; /* fgColor-accent */
+	--cyan: #79c0ff;
+	--sky: #a5d6ff;
+	--teal: #4493f8; /* 태그 (GitHub topic 처럼 파란색) */
+	--purple: #ab7df8; /* fgColor-done */
+	--yellow: #d29922; /* fgColor-attention */
+	--red: #f85149; /* fgColor-danger */
+	--green: #3fb950; /* fgColor-success */
 
 	--link: var(--blue);
 	--link-hover: var(--cyan);
@@ -210,8 +211,8 @@ pre {
 :not(pre) > code {
 	padding: 0.15em 0.4em;
 	border-radius: 4px;
-	background: var(--bg-raised);
-	color: var(--purple);
+	background: #656c7633; /* bgColor-neutral-muted */
+	color: inherit;
 	font-size: 0.86em;
 	word-break: break-word;
 }

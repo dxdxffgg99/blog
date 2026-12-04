@@ -38,14 +38,15 @@ const h = (type: string, style: Record<string, unknown>, ...children: unknown[])
 });
 
 const C = {
-	bg: '#0a0a0d',
-	border: '#1e202e',
-	title: '#c0caf5',
-	text: '#a9b1d6',
-	muted: '#787c99',
-	teal: '#73daca',
-	blue: '#7aa2f7',
-	purple: '#bb9af7',
+	// GitHub Dark (Primer)
+	bg: '#0d1117',
+	border: '#3d444d',
+	title: '#f0f6fc',
+	text: '#f0f6fc',
+	muted: '#9198a1',
+	teal: '#4493f8',
+	blue: '#4493f8',
+	purple: '#ab7df8',
 };
 
 export interface OgOptions {

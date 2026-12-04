@@ -1,0 +1,100 @@
+---
+// /pgp — 공개키 안내 페이지. GitHub 에 키가 없으면 만들지 않는다.
+import CodeTools from '../components/CodeTools.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { AUTHOR } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import { getPgpKey } from '../lib/pgp';
+
+export async function getStaticPaths() {
+	return (await getPgpKey()) ? [{ params: { pgp: 'pgp' } }] : [];
+}
+
+const key = (await getPgpKey())!;
+---
+
+<Layout title="PGP 공개키" description={`${AUTHOR}의 PGP 공개키 (${key.fingerprint})`}>
+	<article class="prose">
+		<h1>PGP 공개키</h1>
+		<p>
+			암호화된 메일을 보내거나, 제 서명이 진짜인지 확인할 때 쓰는 공개키입니다. 키를 받은 뒤 아래 지문(fingerprint)이
+			같은지 꼭 확인하세요.
+		</p>
+
+		<dl>
+			<dt>지문</dt>
+			<dd><code class="fingerprint">{key.fingerprint}</code></dd>
+			<dt>키 ID</dt>
+			<dd><code>{key.keyId}</code></dd>
+			{
+				key.userIds.length > 0 && (
+					<>
+						<dt>사용자 ID</dt>
+						{key.userIds.map((uid) => (
+							<dd>{uid}</dd>
+						))}
+					</>
+				)
+			}
+			<dt>생성일</dt>
+			<dd><FormattedDate date={key.created} /></dd>
+			<dt>만료일</dt>
+			<dd>{key.expires ? <FormattedDate date={key.expires} /> : '없음'}</dd>
+		</dl>
+
+		<p class="actions">
+			<a class="button" href="/pgp.asc" download>pgp.asc 내려받기</a>
+		</p>
+
+		<p>터미널에서 바로 가져오기:</p>
+		<pre class="astro-code" data-language="sh"><code>curl -sL {Astro.site ? new URL('/pgp.asc', Astro.site).href : '/pgp.asc'} | gpg --import</code></pre>
+
+		<details>
+			<summary>공개키 원문 보기</summary>
+			<pre class="astro-code" data-language="text"><code>{key.armored}</code></pre>
+		</details>
+	</article>
+	<CodeTools />
+</Layout>
+
+<style>
+	dl {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.35rem 1.25rem;
+	}
+	dt {
+		color: var(--text-muted);
+	}
+	dd {
+		grid-column: 2;
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+	.fingerprint {
+		word-break: normal;
+		white-space: normal;
+	}
+	.button {
+		display: inline-block;
+		padding: 0.3rem 0.9rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radius);
+		background: var(--bg-raised);
+		color: var(--text);
+		font-size: 0.9rem;
+		text-decoration: none;
+	}
+	.button:hover {
+		border-color: var(--rule);
+		color: var(--text-bright);
+	}
+	summary {
+		cursor: pointer;
+		color: var(--text-muted);
+	}
+	details pre {
+		margin-top: 0.75rem;
+		font-size: 0.75em;
+	}
+</style>

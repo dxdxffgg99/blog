@@ -14,7 +14,6 @@ import rehypeSlug from 'rehype-slug';
 
 import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 import { transformerRunnable } from './src/lib/shiki-transformers.mjs';
-import tokyoNightDark from './src/themes/tokyo-night-dark.json' with { type: 'json' };
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,8 +21,8 @@ export default defineConfig({
 	integrations: [mdx(), sitemap(), pagefind()],
 	markdown: {
 		shikiConfig: {
-			// Tokyo Night Dark by drewxs (MIT) — see src/themes/LICENSE-tokyo-night-dark.txt
-			theme: /** @type {any} */ (tokyoNightDark), // JSON 이라 타입 추론이 안 맞아서 any
+			// GitHub Dark (현재 GitHub 기본 다크 테마). Shiki 내장 테마 이름: https://shiki.style/themes
+			theme: 'github-dark-default',
 			// ```js run / ```python run / ```c run / ```java run → 실행 버튼
 			transformers: [transformerRunnable()],
 		},

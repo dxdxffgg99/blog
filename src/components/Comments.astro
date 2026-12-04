@@ -4,10 +4,8 @@ import { GISCUS } from '../consts';
 
 const enabled = Boolean(GISCUS.repo && GISCUS.repoId && GISCUS.categoryId);
 
-// 커스텀 테마 CSS 는 giscus 서버가 직접 받아 가야 해서, 실제 배포 주소일 때만 사용
-const site = Astro.site;
-const canUseCustomTheme = import.meta.env.PROD && site && !/example\.com$/.test(site.hostname);
-const theme = canUseCustomTheme ? new URL('giscus-tokyo-night.css', site).href : 'noborder_dark';
+// giscus 내장 GitHub 다크 테마
+const theme = 'dark';
 ---
 
 {

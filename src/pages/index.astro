@@ -2,9 +2,12 @@
 import PostList from '../components/PostList.astro';
 import { AUTHOR, AUTHOR_BIO, SOCIAL_LINKS } from '../consts';
 import Layout from '../layouts/Layout.astro';
+import { getPgpKey } from '../lib/pgp';
 import { getPosts } from '../lib/posts';
 
 const recentPosts = (await getPosts()).slice(0, 5);
+// GitHub 에 GPG 키가 있으면 PGP 버튼을 덧붙인다
+const links = (await getPgpKey()) ? [...SOCIAL_LINKS, { href: '/pgp', label: 'PGP' }] : SOCIAL_LINKS;
 ---
 
 <Layout>
@@ -13,7 +16,7 @@ const recentPosts = (await getPosts()).slice(0, 5);
 			<h1>{AUTHOR}</h1>
 			<div class="buttons">
 				{
-					SOCIAL_LINKS.map((link) => (
+					links.map((link) => (
 						<a class="button" href={link.href} {...(/^https?:/.test(link.href) && { target: '_blank', rel: 'noopener' })}>
 							{link.label}
 						</a>
